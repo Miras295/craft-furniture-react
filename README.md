@@ -1,16 +1,25 @@
-# React + Vite
+# Craft Furniture — React Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Веб-приложение мастерской мебели на заказ **Craft Furniture** (Алматы), разработанное в рамках серии практических заданий (ДЗ №1 — ДЗ №13).
 
-Currently, two official plugins are available:
+## Стек технологий
+- **React 19 + Vite**
+- **React Router v7** (`BrowserRouter`, `Routes`, `Outlet`, `ProtectedRoute`, `useParams`, `useSearchParams`)
+- **Context API** (`ThemeContext`, `AuthContext`, `CartContext` с сохранением в `localStorage`)
+- **Оптимизация и архитектура**: `React.memo`, `useMemo`, `useCallback`, `React.lazy` + `Suspense`, `ErrorBoundary`, `createPortal`, кастомный хук `useFetch` с `AbortController`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Основные маршруты
+- `/` — Главная страница
+- `/catalog` и `/product/:id` — Каталог и карточка модели
+- `/checkout` — Защищённое оформление заказа
+- `/register` — Форма регистрации с валидацией (ДЗ №8)
+- `/performance` — Оптимизированный каталог из 20 позиций (ДЗ №9)
+- `/api-catalog` — Загрузка данных через `useFetch` (ДЗ №10)
+- `/resilience` — Проверка `ErrorBoundary` и состояния провайдеров (ДЗ №11)
+- `/configurator` — Конфигуратор изделия и модальное окно через `createPortal` (ДЗ №12)
+- `/summary` — Итоговая карта проекта (ДЗ №13)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Запуск локально
+```bash
+npm install
+npm run dev
