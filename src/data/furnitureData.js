@@ -1,0 +1,32 @@
+export const FURNITURE_ITEMS = [
+  {
+    id: 'kitchen-almaty-loft',
+    title: 'Кухня «Алматы Loft»',
+    category: 'kitchens',
+    categoryLabel: 'Кухни',
+    description: 'Проект под размер с 3D-визуализацией и доводчиками премиум-класса.',
+    imageUrl: 'https://placehold.co/600x400?text=Kitchen+3D',
+    priceValue: 1450000,
+    priceLabel: '1 450 000 ₸',
+  },
+  {
+    id: 'desk-craft-oak',
+    title: 'Стол «Craft Oak»',
+    category: 'tables',
+    categoryLabel: 'Столы',
+    description: 'Массив дуба и стальное основание с порошковой окраской.',
+    imageUrl: 'https://placehold.co/600x400?text=Oak+Desk',
+    priceValue: 320000,
+    priceLabel: '320 000 ₸',
+  },
+  {
+    id: 'wardrobe-nord',
+    title: 'Шкаф «Nord Line»',
+    category: 'storage',
+    categoryLabel: 'Системы хранения',
+    description: 'Встроенный шкаф под потолок с матовыми фасадами.',
+    imageUrl: 'https://placehold.co/600x400?text=Nord+Wardrobe',
+    priceValue: 680000,
+    priceLabel: '680 000 ₸',
+  },
+];
