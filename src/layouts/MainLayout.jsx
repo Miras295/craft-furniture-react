@@ -17,6 +17,7 @@ const TITLES = {
   '/performance': 'Оптимизация — Craft Furniture',
   '/api-catalog': 'API Каталог — Craft Furniture',
   '/resilience': 'Надёжность — Craft Furniture',
+  '/configurator': 'Конфигуратор — Craft Furniture',
 };
 
 const navStyle = ({ isActive }) => ({
@@ -89,6 +90,9 @@ export function MainLayout() {
               </NavLink>
               <NavLink to="/resilience" style={navStyle}>
                 Надёжность
+              </NavLink>
+              <NavLink to="/configurator" style={navStyle}>
+                Конфигуратор
               </NavLink>
             </nav>
 

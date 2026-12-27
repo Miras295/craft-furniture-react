@@ -15,6 +15,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { PerformancePage } from './pages/PerformancePage';
 import { ApiCatalogPage } from './pages/ApiCatalogPage';
 import { ResiliencePage } from './pages/ResiliencePage';
+import { ConfiguratorPage } from './pages/ConfiguratorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
                   <Route path="performance" element={<PerformancePage />} />
                   <Route path="api-catalog" element={<ApiCatalogPage />} />
                   <Route path="resilience" element={<ResiliencePage />} />
+                  <Route path="configurator" element={<ConfiguratorPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>
               </Routes>
