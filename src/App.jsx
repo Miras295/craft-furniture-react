@@ -10,6 +10,8 @@ import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { AboutPage } from './pages/AboutPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { SuccessPage } from './pages/SuccessPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { PerformancePage } from './pages/PerformancePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -20,7 +22,6 @@ export default function App() {
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<MainLayout />}>
-              <Route path="register" element={<RegisterPage />} />
                 <Route index element={<HomePage />} />
                 <Route path="catalog" element={<CatalogPage />} />
                 <Route path="product/:id" element={<ProductDetailsPage />} />
@@ -34,6 +35,8 @@ export default function App() {
                   }
                 />
                 <Route path="success" element={<SuccessPage />} />
+                <Route path="register" element={<RegisterPage />} />
+                <Route path="performance" element={<PerformancePage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>

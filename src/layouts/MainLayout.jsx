@@ -13,6 +13,8 @@ const TITLES = {
   '/about': 'О мастерской — Craft Furniture',
   '/checkout': 'Оформление заказа — Craft Furniture',
   '/success': 'Заявка принята — Craft Furniture',
+  '/register': 'Регистрация — Craft Furniture',
+  '/performance': 'Оптимизация — Craft Furniture',
 };
 
 const navStyle = ({ isActive }) => ({
@@ -75,8 +77,11 @@ export function MainLayout() {
                 Оформление ({totalCount})
               </NavLink>
               <NavLink to="/register" style={navStyle}>
-  Регистрация
-</NavLink>
+                Регистрация
+              </NavLink>
+              <NavLink to="/performance" style={navStyle}>
+                Оптимизация
+              </NavLink>
             </nav>
 
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
