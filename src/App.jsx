@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
@@ -11,12 +12,35 @@ import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { AboutPage } from './pages/AboutPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { SuccessPage } from './pages/SuccessPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { PerformancePage } from './pages/PerformancePage';
-import { ApiCatalogPage } from './pages/ApiCatalogPage';
-import { ResiliencePage } from './pages/ResiliencePage';
-import { ConfiguratorPage } from './pages/ConfiguratorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+
+const RegisterPage = lazy(() =>
+  import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage }))
+);
+const PerformancePage = lazy(() =>
+  import('./pages/PerformancePage').then((m) => ({ default: m.PerformancePage }))
+);
+const ApiCatalogPage = lazy(() =>
+  import('./pages/ApiCatalogPage').then((m) => ({ default: m.ApiCatalogPage }))
+);
+const ResiliencePage = lazy(() =>
+  import('./pages/ResiliencePage').then((m) => ({ default: m.ResiliencePage }))
+);
+const ConfiguratorPage = lazy(() =>
+  import('./pages/ConfiguratorPage').then((m) => ({ default: m.ConfiguratorPage }))
+);
+const SummaryPage = lazy(() =>
+  import('./pages/SummaryPage').then((m) => ({ default: m.SummaryPage }))
+);
+
+function RouteFallback() {
+  return (
+    <div className="cf-grid" aria-busy="true">
+      <div className="cf-skeleton" />
+      <div className="cf-skeleton" />
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -25,29 +49,32 @@ export default function App() {
         <CartProvider>
           <BrowserRouter>
             <ErrorBoundary>
-              <Routes>
-                <Route path="/" element={<MainLayout />}>
-                  <Route index element={<HomePage />} />
-                  <Route path="catalog" element={<CatalogPage />} />
-                  <Route path="product/:id" element={<ProductDetailsPage />} />
-                  <Route path="about" element={<AboutPage />} />
-                  <Route
-                    path="checkout"
-                    element={
-                      <ProtectedRoute>
-                        <CheckoutPage />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route path="success" element={<SuccessPage />} />
-                  <Route path="register" element={<RegisterPage />} />
-                  <Route path="performance" element={<PerformancePage />} />
-                  <Route path="api-catalog" element={<ApiCatalogPage />} />
-                  <Route path="resilience" element={<ResiliencePage />} />
-                  <Route path="configurator" element={<ConfiguratorPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Route>
-              </Routes>
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/" element={<MainLayout />}>
+                    <Route index element={<HomePage />} />
+                    <Route path="catalog" element={<CatalogPage />} />
+                    <Route path="product/:id" element={<ProductDetailsPage />} />
+                    <Route path="about" element={<AboutPage />} />
+                    <Route
+                      path="checkout"
+                      element={
+                        <ProtectedRoute>
+                          <CheckoutPage />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route path="success" element={<SuccessPage />} />
+                    <Route path="register" element={<RegisterPage />} />
+                    <Route path="performance" element={<PerformancePage />} />
+                    <Route path="api-catalog" element={<ApiCatalogPage />} />
+                    <Route path="resilience" element={<ResiliencePage />} />
+                    <Route path="configurator" element={<ConfiguratorPage />} />
+                    <Route path="summary" element={<SummaryPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Route>
+                </Routes>
+              </Suspense>
             </ErrorBoundary>
           </BrowserRouter>
         </CartProvider>

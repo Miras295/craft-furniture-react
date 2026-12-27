@@ -18,6 +18,7 @@ const TITLES = {
   '/api-catalog': 'API Каталог — Craft Furniture',
   '/resilience': 'Надёжность — Craft Furniture',
   '/configurator': 'Конфигуратор — Craft Furniture',
+  '/summary': 'Итоги проекта — Craft Furniture',
 };
 
 const navStyle = ({ isActive }) => ({
@@ -66,7 +67,7 @@ export function MainLayout() {
               <Logo src="https://placehold.co/36x36?text=CF" altText="Craft Furniture" />
             </Link>
 
-            <nav style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+            <nav style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
               <NavLink to="/" end style={navStyle}>
                 Главная
               </NavLink>
@@ -93,6 +94,9 @@ export function MainLayout() {
               </NavLink>
               <NavLink to="/configurator" style={navStyle}>
                 Конфигуратор
+              </NavLink>
+              <NavLink to="/summary" style={navStyle}>
+                Итоги
               </NavLink>
             </nav>
 
@@ -131,6 +135,7 @@ export function MainLayout() {
             <span>Craft Furniture — мебель на заказ в Алматы</span>
             <div style={{ display: 'flex', gap: 12 }}>
               <Link to="/catalog">Каталог</Link>
+              <Link to="/summary">Итоги ДЗ №1–№13</Link>
               <Link to="/about">Контакты</Link>
             </div>
           </div>
