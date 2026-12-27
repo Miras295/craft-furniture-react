@@ -64,6 +64,9 @@ export function MainLayout() {
             </Link>
 
             <nav style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                <NavLink to="/api-catalog" style={navStyle}>
+  API Каталог
+</NavLink>
               <NavLink to="/" end style={navStyle}>
                 Главная
               </NavLink>
