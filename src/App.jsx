@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { MainLayout } from './layouts/MainLayout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +14,7 @@ import { SuccessPage } from './pages/SuccessPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { PerformancePage } from './pages/PerformancePage';
 import { ApiCatalogPage } from './pages/ApiCatalogPage';
+import { ResiliencePage } from './pages/ResiliencePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -21,27 +23,30 @@ export default function App() {
       <AuthProvider>
         <CartProvider>
           <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<MainLayout />}>
-                <Route index element={<HomePage />} />
-                <Route path="catalog" element={<CatalogPage />} />
-                <Route path="product/:id" element={<ProductDetailsPage />} />
-                <Route path="about" element={<AboutPage />} />
-                <Route
-                  path="checkout"
-                  element={
-                    <ProtectedRoute>
-                      <CheckoutPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route path="success" element={<SuccessPage />} />
-                <Route path="register" element={<RegisterPage />} />
-                <Route path="performance" element={<PerformancePage />} />
-                <Route path="api-catalog" element={<ApiCatalogPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Route>
-            </Routes>
+            <ErrorBoundary>
+              <Routes>
+                <Route path="/" element={<MainLayout />}>
+                  <Route index element={<HomePage />} />
+                  <Route path="catalog" element={<CatalogPage />} />
+                  <Route path="product/:id" element={<ProductDetailsPage />} />
+                  <Route path="about" element={<AboutPage />} />
+                  <Route
+                    path="checkout"
+                    element={
+                      <ProtectedRoute>
+                        <CheckoutPage />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route path="success" element={<SuccessPage />} />
+                  <Route path="register" element={<RegisterPage />} />
+                  <Route path="performance" element={<PerformancePage />} />
+                  <Route path="api-catalog" element={<ApiCatalogPage />} />
+                  <Route path="resilience" element={<ResiliencePage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Route>
+              </Routes>
+            </ErrorBoundary>
           </BrowserRouter>
         </CartProvider>
       </AuthProvider>

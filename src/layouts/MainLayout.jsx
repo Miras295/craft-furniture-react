@@ -15,6 +15,8 @@ const TITLES = {
   '/success': 'Заявка принята — Craft Furniture',
   '/register': 'Регистрация — Craft Furniture',
   '/performance': 'Оптимизация — Craft Furniture',
+  '/api-catalog': 'API Каталог — Craft Furniture',
+  '/resilience': 'Надёжность — Craft Furniture',
 };
 
 const navStyle = ({ isActive }) => ({
@@ -64,9 +66,6 @@ export function MainLayout() {
             </Link>
 
             <nav style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-                <NavLink to="/api-catalog" style={navStyle}>
-  API Каталог
-</NavLink>
               <NavLink to="/" end style={navStyle}>
                 Главная
               </NavLink>
@@ -84,6 +83,12 @@ export function MainLayout() {
               </NavLink>
               <NavLink to="/performance" style={navStyle}>
                 Оптимизация
+              </NavLink>
+              <NavLink to="/api-catalog" style={navStyle}>
+                API Каталог
+              </NavLink>
+              <NavLink to="/resilience" style={navStyle}>
+                Надёжность
               </NavLink>
             </nav>
 
