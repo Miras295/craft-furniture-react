@@ -20,6 +20,7 @@ export default function App() {
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<MainLayout />}>
+              <Route path="register" element={<RegisterPage />} />
                 <Route index element={<HomePage />} />
                 <Route path="catalog" element={<CatalogPage />} />
                 <Route path="product/:id" element={<ProductDetailsPage />} />

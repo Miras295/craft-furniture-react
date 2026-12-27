@@ -74,6 +74,9 @@ export function MainLayout() {
               <NavLink to="/checkout" style={navStyle}>
                 Оформление ({totalCount})
               </NavLink>
+              <NavLink to="/register" style={navStyle}>
+  Регистрация
+</NavLink>
             </nav>
 
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
